@@ -155,7 +155,7 @@ describe("SEO-COM-01 copy revision contract", () => {
     }
   });
 
-  it("preserves Magenta's existing factual qualifier", () => {
+  it("describes Magenta's live catalog and guided quote form in both languages", () => {
     const esMagenta = translations.es.servicesPages.web.cases.items.find(
       ({ name }) => name === "Imprenta Magenta",
     );
@@ -164,10 +164,10 @@ describe("SEO-COM-01 copy revision contract", () => {
     );
 
     expect(esMagenta?.text).toBe(
-      "Catálogo optimizado con formulario dinámico de cotización. MVP funcional ya activo.",
+      "Catálogo de productos impresos y formulario de presupuesto que guía al cliente según el tipo de trabajo.",
     );
     expect(enMagenta?.text).toBe(
-      "Optimized catalog with a dynamic quote form. Functional MVP currently live.",
+      "Print product catalog and a quote form that guides customers based on the type of job.",
     );
   });
 

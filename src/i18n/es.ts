@@ -257,7 +257,7 @@ export const es = {
             },
             {
               name: "Imprenta Magenta",
-              text: "Catálogo optimizado con formulario dinámico de cotización. MVP funcional ya activo.",
+              text: "Catálogo de productos impresos y formulario de presupuesto que guía al cliente según el tipo de trabajo.",
             },
             {
               name: "ZENTRA Scent",
@@ -430,7 +430,7 @@ export const es = {
       },
       magenta: {
         title: "Imprenta Magenta · Paysandú, Uruguay",
-        desc: "MVP público de Imprenta Magenta, activa en Paysandú desde 2010. Disponible para revisión antes de la publicación definitiva, con catálogo y formulario de presupuesto protegido con Turnstile.",
+        desc: "Diseñé y desarrollé un sitio donde los clientes de Magenta pueden explorar productos impresos y pedir un presupuesto con los detalles de su trabajo.",
         link: "Ver sitio",
       },
       campings_demo: {
