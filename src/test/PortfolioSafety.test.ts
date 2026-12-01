@@ -87,7 +87,7 @@ const expectedPreservedCaseHashes = {
   zentra: "50082406905123ed80a6eac63745d3a4a27448825990fdc82b7057d41b4d411a",
   esteban: "643b388f7f34ce4b90e2ba1890b007fef0f2c485694647bf56cc0c04a4c421e4",
   mutter: "aa118ae6042f19d18ec824d988519e28a8a36aef2b94be6a80ec3634dac1ec25",
-  magenta: "d2c9c76edfd53b982ce9567d102d79189cffa01e74ee59e6aef6cd34b5dae5cf",
+  magenta: "82a98b0b305cdd96fa1dd3d688c5b01364cac0bbe11b123ea485c28ac929a7e6",
   federico: "bb8a9ebb7529473d3e6952ba0870c16b309559e09b76524abc7e678a92f8145d",
   boating: "7754ed5cab71d070f83f13d70fcd761440018bb2927881ebecb30e6104b2e418",
   campings_demo:
@@ -113,6 +113,13 @@ const originalCoverContracts = [
     dimensions: { width: 1200, height: 630 },
     bytes: 699_200,
     hash: "86c27874e255decb55e2a4792d43b54318ef64b5eded0edee3dfefad68cdebec",
+  },
+  {
+    key: "magenta",
+    path: "public/img/magenta-cover.png",
+    dimensions: { width: 1200, height: 630 },
+    bytes: 129_261,
+    hash: "f146b70435923958f40b8039ecc4a0d7a5a9dacee9ef7fa28c789a23118b1b28",
   },
   {
     key: "federico",
@@ -1165,6 +1172,6 @@ describe("Jacquie Zárate portfolio contract", () => {
       portfolioCases
         .filter(({ coverAlt }) => coverAlt !== undefined)
         .map(({ key }) => key),
-    ).toEqual(["jacquie"]);
+    ).toEqual(["jacquie", "magenta"]);
   });
 });

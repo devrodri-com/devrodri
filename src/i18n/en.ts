@@ -260,7 +260,7 @@ export const en = {
             },
             {
               name: "Imprenta Magenta",
-              text: "Optimized catalog with a dynamic quote form. Functional MVP currently live.",
+              text: "Print product catalog and a quote form that guides customers based on the type of job.",
             },
             {
               name: "ZENTRA Scent",
@@ -434,7 +434,7 @@ export const en = {
       },
       magenta: {
         title: "Imprenta Magenta · Paysandú, Uruguay",
-        desc: "Public pre-cutover MVP for Imprenta Magenta, operating in Paysandú since 2010, with a product and service catalog and a Turnstile-protected quote form.",
+        desc: "I designed and built a website where Magenta’s customers can explore print products and request a quote with the details of their job.",
         link: "Visit site",
       },
       campings_demo: {
