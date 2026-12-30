@@ -6,6 +6,7 @@ import { zentraCase } from "./cases/zentra";
 import { mutterCase } from "./cases/mutter";
 import { federicoCase } from "./cases/federico";
 import { boatingCase } from "./cases/boating";
+import { brechasUruguayCase } from "./cases/brechasUruguay";
 import { campingsDemoCase } from "./cases/campingsDemo";
 import type { Localized, ProjectCategory } from "./types";
 
@@ -18,6 +19,7 @@ const registeredCases = [
   magentaCase,
   federicoCase,
   boatingCase,
+  brechasUruguayCase,
   campingsDemoCase,
 ] as const;
 

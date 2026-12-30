@@ -39,7 +39,7 @@ const expectedRoutes = [
     content: "Algunos trabajos",
     metadataHash:
       "e71cd38df788eae0835cd411fed71d20e75aec9e2b8659841559758753416cc7",
-    noJavaScriptMarkers: 10,
+    noJavaScriptMarkers: 11,
   },
   {
     pathname: "/portfolio/lem-box",
@@ -90,7 +90,7 @@ const expectedRoutes = [
     content: "Some Work",
     metadataHash:
       "c1ac372e3b0249fa16ff041e2e97b7bde63aa062a851f287ea2aebec92d0549b",
-    noJavaScriptMarkers: 10,
+    noJavaScriptMarkers: 11,
   },
   {
     pathname: "/en/portfolio/lem-box",
@@ -569,7 +569,7 @@ function assertNoJavaScriptOnlyControls(html, { lang, pathname }) {
         button.includes('aria-expanded="false"') &&
         button.includes(`aria-label="${detailLabelPrefix}`),
     );
-    assert.equal(detailButtons.length, 8, `${pathname}: detail toggle count`);
+    assert.equal(detailButtons.length, 9, `${pathname}: detail toggle count`);
     assert.ok(
       detailButtons.every((button) =>
         button.includes('data-nojs-hide="true"')
@@ -585,13 +585,18 @@ function assertNoJavaScriptOnlyControls(html, { lang, pathname }) {
         html,
         lang === "es" ? ">Ver más</button>" : ">View details</button>",
       ),
-      8,
+      9,
       `${pathname}: localized detail toggle copy`,
     );
     assert.equal(
       count(html, 'id="portfolio-case-'),
-      9,
+      10,
       `${pathname}: prerendered Portfolio cards`,
+    );
+    assert.equal(
+      count(html, 'id="portfolio-case-brechas_uruguay"'),
+      1,
+      `${pathname}: prerendered Brechas Uruguay card`,
     );
     assert.ok(
       html.includes(
@@ -601,7 +606,7 @@ function assertNoJavaScriptOnlyControls(html, { lang, pathname }) {
     );
     assert.equal(
       count(html, 'data-nojs-hide="true"'),
-      11,
+      12,
       `${pathname}: approved no-JavaScript hide markers`,
     );
     assert.equal(nativeSubmitButtons.length, 0, `${pathname}: no form submit`);
@@ -1224,7 +1229,7 @@ for (const artifact of expectedNotFoundArtifacts) {
 }
 assert.equal(new Set(notFoundDocuments).size, expectedNotFoundArtifacts.length);
 assert.equal(noJavaScriptDocuments.length, 16);
-assert.equal(prerenderedNoJavaScriptMarkerTotal, 66);
+assert.equal(prerenderedNoJavaScriptMarkerTotal, 68);
 
 const expectedHtmlArtifacts = [
   ...expectedRoutes.map((route) => route.file),
