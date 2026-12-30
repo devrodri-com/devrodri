@@ -45,6 +45,10 @@ const expandablePortfolioCases = [
     title: { es: "Boating Adventures Miami", en: "Boating Adventures Miami" },
   },
   {
+    key: "brechas_uruguay",
+    title: { es: "Brechas Uruguay", en: "Brechas Uruguay" },
+  },
+  {
     key: "campings_demo",
     title: {
       es: "Plataforma de reservas de campings",
@@ -484,6 +488,29 @@ describe("application routing", () => {
         name: "Imprenta Magenta · Paysandú, Uruguay",
       }),
     ).not.toBeInTheDocument();
+
+    expect(
+      screen.queryByRole("heading", { level: 2, name: "Brechas Uruguay" }),
+    ).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Sistemas" }));
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Brechas Uruguay" }),
+    ).toBeInTheDocument();
+    const register = screen.getByRole("link", {
+      name: "Ver registro: Brechas Uruguay",
+    });
+    const source = screen.getByRole("link", {
+      name: "Ver código en GitHub: Brechas Uruguay",
+    });
+    expect(register).toHaveAttribute("href", "https://brechas-uruguay.pages.dev/");
+    expect(source).toHaveAttribute(
+      "href",
+      "https://github.com/devrodri-com/brechas-uruguay/tree/uruguay/uruguay",
+    );
+    for (const link of [register, source]) {
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    }
   });
 
   it.each([
@@ -516,7 +543,7 @@ describe("application routing", () => {
           "button[data-nojs-hide][aria-expanded]",
         ),
       );
-      expect(detailToggles).toHaveLength(8);
+      expect(detailToggles).toHaveLength(9);
       for (const button of detailToggles) {
         expect(button).toHaveAttribute("data-nojs-hide", "true");
         expect(button).toHaveAttribute("aria-expanded", "false");
@@ -527,8 +554,8 @@ describe("application routing", () => {
       const cards = Array.from(
         portfolio.querySelectorAll<HTMLElement>('[id^="portfolio-case-"]'),
       );
-      expect(cards).toHaveLength(9);
-      expect(portfolio.querySelectorAll("[data-nojs-hide]")).toHaveLength(9);
+      expect(cards).toHaveLength(10);
+      expect(portfolio.querySelectorAll("[data-nojs-hide]")).toHaveLength(10);
       for (const card of cards) {
         expect(card).not.toHaveAttribute("data-nojs-hide");
       }
@@ -607,7 +634,7 @@ describe("application routing", () => {
       }
       return image;
     });
-    expect(portfolioImages).toHaveLength(9);
+    expect(portfolioImages).toHaveLength(10);
     expect(portfolioImages[0]).toHaveAttribute("loading", "eager");
     expect(portfolioImages[0]).toHaveAttribute("fetchpriority", "high");
     expect(portfolioImages[0]).toHaveClass("object-contain");
@@ -692,7 +719,7 @@ describe("application routing", () => {
       path: "/en/portfolio",
     },
   ] as const)(
-    "keeps all eight $language Portfolio controls aligned with rendered panels",
+    "keeps all nine $language Portfolio controls aligned with rendered panels",
     async ({ collapseLabel, expandLabel, language, path }) => {
       const user = userEvent.setup();
       renderApp(path);

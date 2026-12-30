@@ -61,7 +61,7 @@ const integrationsEn = [
 
 export const campingsDemoCase = definePortfolioCase({
   key: "campings_demo",
-  portfolioOrder: 8,
+  portfolioOrder: 9,
   category: "systems",
   cover: "/img/campings-concept-cover.jpg",
   responsiveCover: campingsResponsiveCover,

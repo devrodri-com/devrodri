@@ -62,6 +62,7 @@ const expectedProjectKeys = [
   "magenta",
   "federico",
   "boating",
+  "brechas_uruguay",
   "campings_demo",
 ] as const;
 const expectedHomeKeys = ["lem_box", "zentra", "jacquie", "mutter"];
@@ -74,6 +75,7 @@ const expectedCategories = {
   magenta: "web",
   federico: "web",
   boating: "web",
+  brechas_uruguay: "systems",
   campings_demo: "systems",
 } as const;
 const expectedFilters = [
@@ -232,11 +234,11 @@ function readPngDimensions(data: Uint8Array) {
 }
 
 describe("portfolio architecture invariants", () => {
-  it("derives nine unique keys in the exact approved order", () => {
+  it("derives ten unique keys in the exact approved order", () => {
     expect(projectKeys).toEqual(expectedProjectKeys);
-    expect(new Set(projectKeys).size).toBe(9);
+    expect(new Set(projectKeys).size).toBe(10);
     expect(portfolioCases.map(({ portfolioOrder }) => portfolioOrder)).toEqual(
-      [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
     );
     expect(projectKeys.indexOf("jacquie")).toBe(
       projectKeys.indexOf("zentra") + 1,
@@ -1172,6 +1174,6 @@ describe("Jacquie Zárate portfolio contract", () => {
       portfolioCases
         .filter(({ coverAlt }) => coverAlt !== undefined)
         .map(({ key }) => key),
-    ).toEqual(["jacquie", "magenta"]);
+    ).toEqual(["jacquie", "magenta", "brechas_uruguay"]);
   });
 });
